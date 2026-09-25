@@ -1,0 +1,21 @@
+Verified on isolated next dev at http://127.0.0.1:3017 (doctor ok).
+Did not drive https://supremeproducegroup.com.
+
+Buyer path:
+- Home heading still “Caribbean and specialty produce, sold wholesale from the farm.”
+- See the crops → /produce heading “What is in the rotation”
+- Callaloo, Scotch bonnet pepper, Cassava (yuca), and Calabaza are links
+- Lalo, Pak choi, Okra, Avocado and the other rotation names stay plain text
+- /produce/callaloo heading Callaloo; Caribbean amaranth; Davie packing address; typical Year-round; three counties; no cart
+- Start an inquiry → /contact heading “Talk to a person”
+- All crops in the rotation returns to /produce
+- /produce/scotch-bonnet-peppers heading Scotch bonnet pepper; Warm season; no largest / #1
+- /produce/cassava-yuca heading Cassava (yuca); no yucca
+- /produce/calabaza heading Calabaza; West Indian pumpkin; November–May
+- Produce nav has aria-current="page" on crop routes
+- Mobile 390x844: Menu / Close works; Contact from the crop-page menu still opens the inquiry form
+- /produce/avocado is 404 as expected
+- /sitemap.xml lists the four crop URLs
+- No dollar prices or SKU codes on the crop pages
+
+No LaBelle or Hendry farm claim. Statewide wording is the live About plan only.

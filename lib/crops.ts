@@ -56,6 +56,9 @@ function typicalSeasonLabel(season: string): string {
   if (season === "Warm season") {
     return "the warm season";
   }
+  if (season === "Year-round") {
+    return "year-round";
+  }
   return season;
 }
 
