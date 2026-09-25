@@ -1,7 +1,8 @@
 import type { MetadataRoute } from "next";
+import { cropPagePaths } from "@/lib/crops";
 import { siteUrl } from "@/lib/site";
 
-const paths = ["/", "/produce", "/about", "/contact"] as const;
+const paths = ["/", "/produce", ...cropPagePaths, "/about", "/contact"] as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return paths.map((path) => ({

@@ -45,6 +45,7 @@ Keep implementation details out of the map. Name only user paths, stable handles
 
 - [Home](./home.md) covers the packing-desk hero, quote desk, rotation list, and county list.
 - [Produce](./produce.md) covers the public crop rotation with no prices.
+- [Crop pages](./crop-pages.md) covers the four Priority-1 wholesale crop detail routes.
 - [About](./about.md) covers the farm copy and the packing address.
 - [Contact](./contact.md) covers phone, email, and the inquiry page frame.
 - [Inquiry](./inquiry.md) covers form validation, honeypot, and `not_configured` delivery.

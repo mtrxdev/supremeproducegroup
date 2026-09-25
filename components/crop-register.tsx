@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { cropHrefForRotationName } from "@/lib/crops";
 import { categories } from "@/lib/site";
 
 export function CropRegister({ variant }: { variant: "compact" | "full" }) {
@@ -38,11 +39,20 @@ export function CropRegister({ variant }: { variant: "compact" | "full" }) {
           <p className="mt-2 text-muted-foreground">Typical season: {category.season}</p>
           <p className="measure mt-3 text-muted-foreground">{category.note}</p>
           <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-1">
-            {category.crops.map((crop) => (
-              <li key={crop} className="min-h-11 text-base font-medium leading-[2.75rem]">
-                {crop}
-              </li>
-            ))}
+            {category.crops.map((crop) => {
+              const href = cropHrefForRotationName(crop);
+              return (
+                <li key={crop} className="min-h-11 text-base font-medium leading-[2.75rem]">
+                  {href ? (
+                    <Link href={href} className="inline-flex min-h-11 items-center">
+                      {crop}
+                    </Link>
+                  ) : (
+                    crop
+                  )}
+                </li>
+              );
+            })}
           </ul>
         </section>
       ))}

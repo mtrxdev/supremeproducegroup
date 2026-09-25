@@ -8,6 +8,7 @@ There is no cart, no account, and no price list. Crop names in `lib/site.ts` are
 
 - `/` Home
 - `/produce` Crops in rotation
+- `/produce/callaloo`, `/produce/scotch-bonnet-peppers`, `/produce/cassava-yuca`, `/produce/calabaza` Crop detail
 - `/about` The farm
 - `/contact` Inquiry form
 - `/privacy` and `/terms` are drafts, and they are not indexed

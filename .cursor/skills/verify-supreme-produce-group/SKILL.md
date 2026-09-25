@@ -62,6 +62,11 @@ Stable handles from this repo:
 - Home aside heading `A person quotes for your volume`
 - Produce heading `What is in the rotation`
 - Produce crop sections `#leafy`, `#brassicas`, `#roots`, `#peppers`, `#squash`, `#fruit`
+- Produce links `Callaloo`, `Scotch bonnet pepper`, `Cassava (yuca)`, and `Calabaza` go to `/produce/callaloo`, `/produce/scotch-bonnet-peppers`, `/produce/cassava-yuca`, and `/produce/calabaza`
+- Crop page headings `Callaloo`, `Scotch bonnet pepper`, `Cassava (yuca)`, `Calabaza`
+- Crop page sections `What we grow`, `Where it is grown`, `Typical season`, `Pack and grade`, `Delivery`, `Who can inquire`
+- Crop page action `Start an inquiry` goes to `/contact`
+- Crop page link `All crops in the rotation` goes to `/produce`
 - About heading `You talk to the farm`
 - Contact heading `Talk to a person`
 - Inquiry fields by accessible name: `Name`, `Business`, `Email`, `Phone`, `Buyer type`, `Crops`, `Approximate volume`, `Delivery area`, `Message`

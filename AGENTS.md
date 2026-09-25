@@ -13,6 +13,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Inquiry-only wholesale marketing site. No cart, accounts, checkout, or published prices.
 
 - Crop copy lives in `lib/site.ts`. Do not invent crops, SKUs, pack weights, or prices.
+- Crop detail pages in `lib/crops.ts` must stay inside those published facts. No invented packs, prices, or farm claims.
 - Do not add Convex or another database unless asked.
 - Marketing pages stay statically renderable. Do not call `Date.now()` in pages or the sitemap.
 - Request interception belongs in root `proxy.ts`. Do not add `middleware.ts`.
