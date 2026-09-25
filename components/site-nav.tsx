@@ -44,9 +44,7 @@ export function SiteNav() {
         className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-full flex-col bg-paper px-3 py-2 shadow-[0px_0px_0px_1px_rgba(0,0,0,0.06),0px_1px_1px_-0.5px_rgba(0,0,0,0.06),0px_3px_3px_-1.5px_rgba(0,0,0,0.06),0px_6px_6px_-3px_rgba(0,0,0,0.06),0px_12px_12px_-6px_rgba(0,0,0,0.06),0px_24px_24px_-12px_rgba(0,0,0,0.06)] md:static md:flex md:flex-row md:items-center md:bg-transparent md:p-0 md:shadow-none`}
       >
         {nav.map((item) => {
-          const current =
-            pathname === item.href ||
-            (item.href !== "/" && pathname.startsWith(`${item.href}/`));
+          const current = pathname === item.href || pathname.startsWith(`${item.href}/`);
           return (
             <li key={item.href}>
               <Link
