@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { validateInquiry } from "./inquiry";
+import { inquiryResultHeading, validateInquiry } from "./inquiry";
 import { categories, rotationCropCount } from "./site";
 
 const valid = {
@@ -13,7 +13,7 @@ const valid = {
   volume: "10 cases a week",
   area: "Broward",
   message: "Standing order for the dinner menu.",
-  companyWebsite: "",
+  hpConfirm: "",
 };
 
 describe("validateInquiry", () => {
@@ -52,8 +52,17 @@ describe("validateInquiry", () => {
   });
 
   it("treats a filled honeypot as accepted and unread", () => {
-    const result = validateInquiry({ ...valid, companyWebsite: "https://spam.example" });
+    const result = validateInquiry({ ...valid, hpConfirm: "https://spam.example" });
     assert.deepEqual(result, { ok: true, honeypot: true });
+  });
+});
+
+describe("inquiryResultHeading", () => {
+  it("does not title an unsent inquiry as accepted", () => {
+    assert.equal(inquiryResultHeading("not_configured").toLowerCase().includes("accepted"), false);
+    assert.equal(inquiryResultHeading("ignored").toLowerCase().includes("accepted"), false);
+    assert.match(inquiryResultHeading("not_configured"), /not emailed/i);
+    assert.match(inquiryResultHeading("ignored"), /not emailed/i);
   });
 });
 

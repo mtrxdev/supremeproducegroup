@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import type { Metadata, Viewport } from "next";
 import { Barlow_Condensed, Source_Sans_3 } from "next/font/google";
 import { SiteFooter } from "@/components/site-footer";
@@ -64,7 +65,7 @@ const organization = {
   },
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={cn("h-full antialiased", sourceSans.variable, barlow.variable)}>
       <body className="flex min-h-full flex-col font-sans">

@@ -10,7 +10,7 @@ export type InquiryFields = {
   volume: string;
   area: string;
   message: string;
-  companyWebsite: string;
+  hpConfirm: string;
 };
 
 export type AcceptedInquiry = {
@@ -60,10 +60,10 @@ export function validateInquiry(input: unknown): InquiryValidation {
     volume: readString(record.volume),
     area: readString(record.area),
     message: readString(record.message),
-    companyWebsite: readString(record.companyWebsite),
+    hpConfirm: readString(record.hpConfirm),
   };
 
-  if (fields.companyWebsite.length > 0) {
+  if (fields.hpConfirm.length > 0) {
     return { ok: true, honeypot: true };
   }
 
@@ -124,4 +124,20 @@ export function validateInquiry(input: unknown): InquiryValidation {
       message: fields.message,
     },
   };
+}
+
+export const inquiryDeliveries = ["not_configured", "ignored"] as const;
+
+export type InquiryDelivery = (typeof inquiryDeliveries)[number];
+
+export function inquiryResultHeading(delivery: InquiryDelivery): string {
+  switch (delivery) {
+    case "not_configured":
+    case "ignored":
+      return "Inquiry not emailed";
+    default: {
+      const _exhaustive: never = delivery;
+      return _exhaustive;
+    }
+  }
 }

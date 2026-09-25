@@ -1,7 +1,12 @@
 "use client";
 
 import { useId, useRef, useState } from "react";
-import { validateInquiry, type FieldErrors } from "@/lib/inquiry";
+import {
+  inquiryResultHeading,
+  validateInquiry,
+  type FieldErrors,
+  type InquiryDelivery,
+} from "@/lib/inquiry";
 import {
   buyerTypes,
   inquiryNotConfiguredMessage,
@@ -32,7 +37,7 @@ type FormValues = {
   volume: string;
   area: string;
   message: string;
-  companyWebsite: string;
+  hpConfirm: string;
 };
 
 const emptyValues: FormValues = {
@@ -45,14 +50,19 @@ const emptyValues: FormValues = {
   volume: "",
   area: "",
   message: "",
-  companyWebsite: "",
+  hpConfirm: "",
+};
+
+type DoneState = {
+  heading: string;
+  message: string;
 };
 
 export function InquiryForm() {
   const [values, setValues] = useState<FormValues>(emptyValues);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [pending, setPending] = useState(false);
-  const [doneMessage, setDoneMessage] = useState<string | null>(null);
+  const [done, setDone] = useState<DoneState | null>(null);
   const [statusMessage, setStatusMessage] = useState("");
   const confirmationRef = useRef<HTMLHeadingElement>(null);
   const honeypotId = useId();
@@ -95,7 +105,8 @@ export function InquiryForm() {
       }
 
       const message = readMessage(payload) ?? inquiryNotConfiguredMessage;
-      setDoneMessage(message);
+      const heading = inquiryResultHeading(readDelivery(payload) ?? "not_configured");
+      setDone({ heading, message });
       setStatusMessage(message);
       queueMicrotask(() => {
         confirmationRef.current?.focus();
@@ -109,13 +120,13 @@ export function InquiryForm() {
     }
   }
 
-  if (doneMessage) {
+  if (done) {
     return (
       <div>
         <h2 ref={confirmationRef} tabIndex={-1} className="text-[1.75rem] outline-none">
-          Inquiry accepted
+          {done.heading}
         </h2>
-        <p className="measure mt-4">{doneMessage}</p>
+        <p className="measure mt-4">{done.message}</p>
         <p className="mt-4 flex flex-col gap-1">
           <a className="inline-flex min-h-11 items-center" href={`mailto:${salesEmail}`}>
             {salesEmail}
@@ -285,12 +296,12 @@ export function InquiryForm() {
         <label htmlFor={honeypotId}>Company website</label>
         <input
           id={honeypotId}
-          name="companyWebsite"
+          name="hpConfirm"
           tabIndex={-1}
           autoComplete="off"
-          value={values.companyWebsite}
+          value={values.hpConfirm}
           onChange={(event) => {
-            update("companyWebsite", event.target.value);
+            update("hpConfirm", event.target.value);
           }}
         />
       </div>
@@ -383,4 +394,15 @@ function readMessage(payload: unknown): string | null {
     return null;
   }
   return typeof payload.message === "string" ? payload.message : null;
+}
+
+function readDelivery(payload: unknown): InquiryDelivery | null {
+  if (typeof payload !== "object" || payload === null || !("delivery" in payload)) {
+    return null;
+  }
+  const delivery = payload.delivery;
+  if (delivery === "not_configured" || delivery === "ignored") {
+    return delivery;
+  }
+  return null;
 }

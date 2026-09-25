@@ -15,7 +15,7 @@ export default function ContactPage() {
     <article className="mx-auto max-w-6xl px-4 py-12 md:px-8 md:py-20">
       <PageHeader
         title="Talk to a person"
-        lede="Call, email, or send the form. All three reach the same desk. Tell us the crops, the volume, and the delivery window. We quote for that. The form does not email you until delivery is connected, so call or write if you need an answer now."
+        lede="Call or email the farm if you need an answer now. The form checks the inquiry and stores it on the server. It does not email anyone until delivery is connected. Name the crops, the volume, and the delivery window. We quote for that."
       />
 
       <ul className="mt-8 flex flex-col gap-1 sm:flex-row sm:gap-8">
