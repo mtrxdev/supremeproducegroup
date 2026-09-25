@@ -15,7 +15,7 @@ if curl -fsS --max-time 1 "$BASE_URL/contact" >/dev/null 2>&1; then
 fi
 
 cd "$REPO_ROOT"
-npm run dev -- --hostname 127.0.0.1 --port "$PORT" >"$STATE_DIR/next.log" 2>&1 &
+setsid npm run dev -- --hostname 127.0.0.1 --port "$PORT" >"$STATE_DIR/next.log" 2>&1 < /dev/null &
 echo $! >"$STATE_DIR/next.pid"
 
 ready=0

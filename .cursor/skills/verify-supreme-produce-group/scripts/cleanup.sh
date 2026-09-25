@@ -14,7 +14,7 @@ fi
 
 pid="$(cat "$pid_file")"
 if kill -0 "$pid" 2>/dev/null; then
-  kill "$pid"
+  kill -- -"$pid" 2>/dev/null || kill "$pid"
   for _ in $(seq 1 20); do
     if ! kill -0 "$pid" 2>/dev/null; then
       break
@@ -22,10 +22,12 @@ if kill -0 "$pid" 2>/dev/null; then
     sleep 0.2
   done
   if kill -0 "$pid" 2>/dev/null; then
-    kill -9 "$pid" 2>/dev/null || true
+    kill -9 -- -"$pid" 2>/dev/null || kill -9 "$pid" 2>/dev/null || true
   fi
+else
+  kill -- -"$pid" 2>/dev/null || true
 fi
 
 rm -f "$pid_file"
-echo "stopped pid $pid"
+echo "stopped process group $pid"
 echo "evidence stays in $(cd "$(dirname "$0")/../evidence" && pwd)"

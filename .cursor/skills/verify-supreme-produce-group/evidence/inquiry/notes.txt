@@ -1,0 +1,23 @@
+feature: inquiry
+entry: /contact Wholesale inquiry
+instance: http://127.0.0.1:3017
+doctor: ok
+
+empty submit
+- alert: Fix the highlighted fields.
+- errors: name, business, email, buyer type, crops
+- heading Inquiry accepted: absent
+
+valid submit
+- heading: Inquiry not emailed
+- heading Inquiry accepted: absent
+- API delivery: not_configured
+- honeypot name: hpConfirm
+- companyWebsite input: absent
+
+honeypot POST
+- API delivery: ignored
+- heading Inquiry accepted: absent
+
+lede
+- same desk: absent
