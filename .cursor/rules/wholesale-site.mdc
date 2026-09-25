@@ -1,0 +1,14 @@
+---
+description: Inquiry-only wholesale constraints for the Supreme Produce Group site
+alwaysApply: true
+---
+
+# Wholesale site
+
+- Inquiry-only. No cart, accounts, checkout, or published prices.
+- Do not invent crops, SKUs, pack weights, or inventory. Crop copy lives in `lib/site.ts`.
+- Do not add Convex or another database unless asked.
+- Marketing pages stay statically renderable. Do not call `Date.now()` in pages or the sitemap.
+- Inquiry email is not configured. Keep the production TODO in `app/api/inquiry/route.ts` until a provider is chosen.
+- Use root `proxy.ts`. Do not add `middleware.ts`.
+- Do not change Cloudflare DNS or Vercel project settings unless asked.
