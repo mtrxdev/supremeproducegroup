@@ -18,7 +18,7 @@ This directory is the maintained source for verifying buyer-facing behavior. Rea
 - Treat every command as literal. Keep quoted names and routes unchanged.
 - Use a real browser for pages and the form. Use `curl` only where a feature file names `/api/inquiry`.
 - Restore nothing after a mutation. The form does not persist buyer data in a database.
-- Keep proof artifacts. Cleanup stops the server only.
+- Keep proof artifacts. Cleanup stops the process group this run started.
 
 ## Proof and skip reporting
 

@@ -29,7 +29,7 @@ The script prints and exports:
 
 If the port already answers, launch exits `2` and starts nothing. Pick another `SPG_VERIFY_PORT` or stop the instance you own.
 
-Teardown is `scripts/cleanup.sh`. It kills only the PID in `$SPG_VERIFY_STATE/next.pid`.
+Teardown is `scripts/cleanup.sh`. It kills the process group recorded in `$SPG_VERIFY_STATE/next.pid`.
 
 ## Doctor
 
@@ -104,7 +104,7 @@ Name each artifact with the feature ID and the entry point.
 .cursor/skills/verify-supreme-produce-group/scripts/cleanup.sh
 ```
 
-Kills only the PID recorded by this run. Leaves `evidence/` in place. After cleanup, confirm the evidence directory still has the files you wrote.
+Kills the process group recorded by this run. Leaves `evidence/` in place. After cleanup, confirm the evidence directory still has the files you wrote.
 
 ## Helpers
 
@@ -112,4 +112,4 @@ All three scripts are executable. Invocation is above.
 
 - `scripts/launch.sh` starts an isolated `next dev` and exports the URL.
 - `scripts/doctor.sh` answers whether that instance is worth driving.
-- `scripts/cleanup.sh` stops the PID this run started.
+- `scripts/cleanup.sh` stops the process group this run started.
