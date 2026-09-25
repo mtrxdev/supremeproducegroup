@@ -4,7 +4,7 @@ import { siteName } from "@/lib/site";
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-20 border-b border-line bg-paper pt-[env(safe-area-inset-top)]">
+    <header className="sticky top-0 z-20 border-b border-border bg-paper pt-[env(safe-area-inset-top)]">
       <a className="skip-link" href="#content">
         Skip to content
       </a>

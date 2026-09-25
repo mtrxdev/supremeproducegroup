@@ -1,8 +1,26 @@
 "use client";
 
-import { useId, useRef, useState, type ReactNode } from "react";
+import { useId, useRef, useState } from "react";
 import { validateInquiry, type FieldErrors } from "@/lib/inquiry";
-import { buyerTypes, inquiryNotConfiguredMessage, phoneDisplay, phoneHref, salesEmail } from "@/lib/site";
+import {
+  buyerTypes,
+  inquiryNotConfiguredMessage,
+  phoneDisplay,
+  phoneHref,
+  salesEmail,
+} from "@/lib/site";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { Button } from "@/components/ui/button";
+import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+} from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 
 type FormValues = {
   name: string;
@@ -93,15 +111,18 @@ export function InquiryForm() {
 
   if (doneMessage) {
     return (
-      <div className="border border-line p-6">
+      <div>
         <h2 ref={confirmationRef} tabIndex={-1} className="text-[1.75rem] outline-none">
           Inquiry accepted
         </h2>
         <p className="measure mt-4">{doneMessage}</p>
-        <p className="mt-4">
-          <a href={`mailto:${salesEmail}`}>{salesEmail}</a>
-          {" · "}
-          <a href={phoneHref}>{phoneDisplay}</a>
+        <p className="mt-4 flex flex-col gap-1">
+          <a className="inline-flex min-h-11 items-center" href={`mailto:${salesEmail}`}>
+            {salesEmail}
+          </a>
+          <a className="inline-flex min-h-11 items-center" href={phoneHref}>
+            {phoneDisplay}
+          </a>
         </p>
       </div>
     );
@@ -112,166 +133,153 @@ export function InquiryForm() {
   });
 
   return (
-    <form className="grid gap-5" onSubmit={onSubmit} noValidate aria-busy={pending}>
-      <p className="text-sm text-muted">Required fields are marked.</p>
+    <form className="flex flex-col gap-5" onSubmit={onSubmit} noValidate aria-busy={pending}>
+      <p className="text-sm text-muted-foreground">Required fields are marked.</p>
       <div role="status" aria-live="polite" className="sr-only">
         {statusMessage}
       </div>
       {errorEntries.length > 0 ? (
-        <div role="alert" className="border border-clay px-4 py-3">
-          <p className="font-semibold">Fix the highlighted fields.</p>
-          <ul className="mt-2 list-disc pl-5">
-            {errorEntries.map(([field, message]) => (
-              <li key={field}>
-                <a href={`#${field}`}>{message}</a>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <Alert variant="destructive">
+          <AlertTitle>Fix the highlighted fields.</AlertTitle>
+          <AlertDescription>
+            <ul className="mt-2 list-disc pl-5">
+              {errorEntries.map(([field, message]) => (
+                <li key={field}>
+                  <a href={`#${field}`}>{message}</a>
+                </li>
+              ))}
+            </ul>
+          </AlertDescription>
+        </Alert>
       ) : null}
 
-      <div className="grid gap-5 md:grid-cols-2">
-        <Field id="name" label="Name" required error={errors.name}>
-          {(props) => (
-            <input
-              {...props}
-              className="field"
-              autoComplete="name"
-              value={values.name}
-              onChange={(event) => {
-                update("name", event.target.value);
-              }}
-            />
-          )}
-        </Field>
-        <Field id="business" label="Business" required error={errors.business}>
-          {(props) => (
-            <input
-              {...props}
-              className="field"
-              autoComplete="organization"
-              value={values.business}
-              onChange={(event) => {
-                update("business", event.target.value);
-              }}
-            />
-          )}
-        </Field>
-        <Field id="email" label="Email" required error={errors.email}>
-          {(props) => (
-            <input
-              {...props}
-              className="field"
-              type="email"
-              autoComplete="email"
-              inputMode="email"
-              value={values.email}
-              onChange={(event) => {
-                update("email", event.target.value);
-              }}
-            />
-          )}
-        </Field>
-        <Field id="phone" label="Phone" error={errors.phone} hint="Optional.">
-          {(props) => (
-            <input
-              {...props}
-              className="field"
-              type="tel"
-              autoComplete="tel"
-              inputMode="tel"
-              value={values.phone}
-              onChange={(event) => {
-                update("phone", event.target.value);
-              }}
-            />
-          )}
-        </Field>
-      </div>
-
-      <Field id="buyerType" label="Buyer type" required nativeRequired={false} error={errors.buyerType}>
-        {(props) => (
-          <select
-            {...props}
-            className="field"
-            value={values.buyerType}
-            onChange={(event) => {
-              update("buyerType", event.target.value);
+      <FieldGroup>
+        <div className="grid gap-5 md:grid-cols-2">
+          <TextField
+            id="name"
+            label="Name"
+            required
+            error={errors.name}
+            autoComplete="name"
+            value={values.name}
+            onChange={(value) => {
+              update("name", value);
             }}
+          />
+          <TextField
+            id="business"
+            label="Business"
+            required
+            error={errors.business}
+            autoComplete="organization"
+            value={values.business}
+            onChange={(value) => {
+              update("business", value);
+            }}
+          />
+          <TextField
+            id="email"
+            label="Email"
+            required
+            type="email"
+            error={errors.email}
+            autoComplete="email"
+            inputMode="email"
+            value={values.email}
+            onChange={(value) => {
+              update("email", value);
+            }}
+          />
+          <TextField
+            id="phone"
+            label="Phone"
+            type="tel"
+            error={errors.phone}
+            hint="Optional."
+            autoComplete="tel"
+            inputMode="tel"
+            value={values.phone}
+            onChange={(value) => {
+              update("phone", value);
+            }}
+          />
+        </div>
+
+        <Field data-invalid={errors.buyerType ? true : undefined}>
+          <FieldLabel id="buyerType-label">
+            Buyer type
+            <span aria-hidden="true"> *</span>
+          </FieldLabel>
+          <ToggleGroup
+            id="buyerType"
+            aria-labelledby="buyerType-label"
+            aria-required
+            aria-invalid={errors.buyerType ? true : undefined}
+            aria-describedby={errors.buyerType ? "buyerType-error" : undefined}
+            spacing={2}
+            value={values.buyerType ? [values.buyerType] : []}
+            onValueChange={(next) => {
+              update("buyerType", next[0] ?? "");
+            }}
+            className="flex w-full flex-wrap"
           >
-            <option value="">Select a buyer type</option>
             {buyerTypes.map((type) => (
-              <option key={type.value} value={type.value}>
+              <ToggleGroupItem key={type.value} value={type.value}>
                 {type.label}
-              </option>
+              </ToggleGroupItem>
             ))}
-          </select>
-        )}
-      </Field>
+          </ToggleGroup>
+          {errors.buyerType ? <FieldError id="buyerType-error">{errors.buyerType}</FieldError> : null}
+        </Field>
 
-      <Field
-        id="crops"
-        label="Crops"
-        required
-        error={errors.crops}
-        hint="Name what you want from the rotation, or ask what is packing. This form does not quote a price."
-      >
-        {(props) => (
-          <textarea
-            {...props}
-            className="field"
-            value={values.crops}
-            onChange={(event) => {
-              update("crops", event.target.value);
+        <TextField
+          id="crops"
+          label="Crops"
+          required
+          multiline
+          error={errors.crops}
+          hint="Name what you cook with, or ask what is packing. This form does not quote a price."
+          value={values.crops}
+          onChange={(value) => {
+            update("crops", value);
+          }}
+        />
+
+        <div className="grid gap-5 md:grid-cols-2">
+          <TextField
+            id="volume"
+            label="Approximate volume"
+            error={errors.volume}
+            hint="Optional. Cases or crates a week, if you know it."
+            value={values.volume}
+            onChange={(value) => {
+              update("volume", value);
             }}
           />
-        )}
-      </Field>
-
-      <div className="grid gap-5 md:grid-cols-2">
-        <Field
-          id="volume"
-          label="Approximate volume"
-          error={errors.volume}
-          hint="Optional. Cases or crates per week, if you know it."
-        >
-          {(props) => (
-            <input
-              {...props}
-              className="field"
-              value={values.volume}
-              onChange={(event) => {
-                update("volume", event.target.value);
-              }}
-            />
-          )}
-        </Field>
-        <Field id="area" label="Delivery area" error={errors.area} hint="Optional. County or city.">
-          {(props) => (
-            <input
-              {...props}
-              className="field"
-              value={values.area}
-              onChange={(event) => {
-                update("area", event.target.value);
-              }}
-            />
-          )}
-        </Field>
-      </div>
-
-      <Field id="message" label="Message" error={errors.message} hint="Optional.">
-        {(props) => (
-          <textarea
-            {...props}
-            className="field"
-            value={values.message}
-            onChange={(event) => {
-              update("message", event.target.value);
+          <TextField
+            id="area"
+            label="Delivery area"
+            error={errors.area}
+            hint="Optional. County or city, and the delivery window you need."
+            value={values.area}
+            onChange={(value) => {
+              update("area", value);
             }}
           />
-        )}
-      </Field>
+        </div>
+
+        <TextField
+          id="message"
+          label="Message"
+          multiline
+          error={errors.message}
+          hint="Optional. Menu notes, a standing order, or anything we should know before we quote."
+          value={values.message}
+          onChange={(value) => {
+            update("message", value);
+          }}
+        />
+      </FieldGroup>
 
       <div className="absolute left-[-9999px] h-px w-px overflow-hidden" aria-hidden="true">
         <label htmlFor={honeypotId}>Company website</label>
@@ -287,73 +295,69 @@ export function InquiryForm() {
         />
       </div>
 
-      <p className="measure text-sm text-muted">
+      <p className="measure text-sm text-muted-foreground">
         Email delivery is not connected yet. For an answer now, call{" "}
         <a href={phoneHref}>{phoneDisplay}</a> or email <a href={`mailto:${salesEmail}`}>{salesEmail}</a>.
       </p>
 
-      <button type="submit" className="button-primary w-full sm:w-auto" disabled={pending}>
+      <Button type="submit" className="w-full sm:w-auto" disabled={pending}>
         {pending ? "Sending inquiry" : "Send inquiry"}
-      </button>
+      </Button>
     </form>
   );
 }
 
-function Field({
+function TextField({
   id,
   label,
   required = false,
-  nativeRequired = true,
+  type = "text",
+  multiline = false,
   error,
   hint,
-  children,
+  value,
+  onChange,
+  autoComplete,
+  inputMode,
 }: {
   id: string;
   label: string;
   required?: boolean;
-  nativeRequired?: boolean;
+  type?: "text" | "email" | "tel";
+  multiline?: boolean;
   error?: string;
   hint?: string;
-  children: (props: {
-    id: string;
-    name: string;
-    required: boolean;
-    "aria-invalid": boolean | undefined;
-    "aria-describedby": string | undefined;
-    "aria-required": boolean | undefined;
-  }) => ReactNode;
+  value: string;
+  onChange: (value: string) => void;
+  autoComplete?: string;
+  inputMode?: "email" | "tel";
 }) {
   const hintId = hint ? `${id}-hint` : undefined;
   const errorId = error ? `${id}-error` : undefined;
   const describedBy = [hintId, errorId].filter(Boolean).join(" ") || undefined;
+  const shared = {
+    id,
+    name: id,
+    required,
+    "aria-invalid": error ? true : undefined,
+    "aria-describedby": describedBy,
+    "aria-required": required ? true : undefined,
+    value,
+    onChange: (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+      onChange(event.target.value);
+    },
+  };
 
   return (
-    <div className="grid gap-2">
-      <label htmlFor={id} className="text-sm font-semibold">
+    <Field data-invalid={error ? true : undefined}>
+      <FieldLabel htmlFor={id}>
         {label}
-        {required ? (
-          <span aria-hidden="true"> *</span>
-        ) : null}
-      </label>
-      {hint ? (
-        <p id={hintId} className="text-sm text-muted">
-          {hint}
-        </p>
-      ) : null}
-      {children({
-        id,
-        name: id,
-        required: required && nativeRequired,
-        "aria-invalid": error ? true : undefined,
-        "aria-describedby": describedBy,
-        "aria-required": required ? true : undefined,
-      })}
-      {error ? (
-        <p id={errorId} className="text-sm text-clay">
-          {error}
-        </p>
-      ) : null}
-    </div>
+        {required ? <span aria-hidden="true"> *</span> : null}
+      </FieldLabel>
+      {hint ? <FieldDescription id={hintId}>{hint}</FieldDescription> : null}
+      {multiline ? <Textarea {...shared} /> : <Input {...shared} type={type} autoComplete={autoComplete} inputMode={inputMode} />}
+      {error ? <FieldError id={errorId}>{error}</FieldError> : null}
+    </Field>
   );
 }
 
