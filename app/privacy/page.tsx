@@ -13,7 +13,6 @@ export default function PrivacyPage() {
   return (
     <article className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-24">
       <PageHeader
-        eyebrow="Draft"
         title="Privacy"
         lede="This is a stub for the first production cut, not a finished legal policy. Replace it with counsel’s language before relying on it."
       />

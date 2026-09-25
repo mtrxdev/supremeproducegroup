@@ -1,21 +1,23 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Source_Sans_3 } from "next/font/google";
+import { Barlow_Condensed, Source_Sans_3 } from "next/font/google";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { address, salesEmail, siteName, siteUrl } from "@/lib/site";
+import { cn } from "@/lib/utils";
 import "./globals.css";
 
 const sourceSans = Source_Sans_3({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
   display: "swap",
-  variable: "--font-source",
+  variable: "--font-sans",
 });
 
-const fraunces = Fraunces({
+const barlow = Barlow_Condensed({
   subsets: ["latin"],
+  weight: ["500", "600", "700"],
   display: "swap",
-  variable: "--font-fraunces",
+  variable: "--font-display",
 });
 
 export const viewport: Viewport = {
@@ -23,7 +25,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: "cover",
   colorScheme: "light",
-  themeColor: "#f4f0e6",
+  themeColor: "#f3f5f2",
 };
 
 export const metadata: Metadata = {
@@ -64,8 +66,8 @@ const organization = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${sourceSans.variable} ${fraunces.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col">
+    <html lang="en" className={cn("h-full antialiased", sourceSans.variable, barlow.variable)}>
+      <body className="flex min-h-full flex-col font-sans">
         <SiteHeader />
         <main id="content" className="flex-1">
           {children}

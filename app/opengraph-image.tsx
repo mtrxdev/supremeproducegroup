@@ -9,8 +9,8 @@ export default function OpenGraphImage() {
     (
       <div
         style={{
-          background: "#f4f0e6",
-          color: "#24382e",
+          background: "#f3f5f2",
+          color: "#132019",
           display: "flex",
           flexDirection: "column",
           height: "100%",
@@ -19,10 +19,8 @@ export default function OpenGraphImage() {
           width: "100%",
         }}
       >
-        <div style={{ fontSize: 28, letterSpacing: "0.14em", textTransform: "uppercase" }}>
-          Wholesale · Davie, Florida
-        </div>
-        <div style={{ display: "flex", flexDirection: "column", fontSize: 76, lineHeight: 1.05 }}>
+        <div style={{ display: "flex", fontSize: 28 }}>Wholesale from Davie, Florida</div>
+        <div style={{ display: "flex", flexDirection: "column", fontSize: 76, lineHeight: 1.02 }}>
           Supreme Produce Group
         </div>
         <div style={{ fontSize: 32 }}>Caribbean and specialty produce. Inquiry only.</div>

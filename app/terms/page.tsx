@@ -13,7 +13,6 @@ export default function TermsPage() {
   return (
     <article className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-24">
       <PageHeader
-        eyebrow="Draft"
         title="Terms"
         lede="This is a stub for the first production cut, not a finished contract. Replace it with counsel’s language before relying on it."
       />

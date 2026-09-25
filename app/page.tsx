@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CropRegister } from "@/components/crop-register";
+import { QuoteDesk } from "@/components/quote-desk";
+import { Button } from "@/components/ui/button";
 import { pageMetadata } from "@/lib/metadata";
 import { counties, rotationCropCount } from "@/lib/site";
 
@@ -17,52 +19,65 @@ export const metadata: Metadata = {
 
 const steps = [
   {
-    title: "Tell us what you need",
-    text: "Send the business, the crops, and the volume you have in mind.",
+    title: "Tell us the window",
+    text: "Name the crops, a rough volume, and when you need them. A standing order or a one-time pack both start here.",
   },
   {
-    title: "We say what is packing",
-    text: "The reply covers the harvest, the pack, and whether delivery or pickup fits.",
+    title: "We quote the pack",
+    text: "A person replies with what the harvest can cover, a sensible pack, and whether we can meet that window.",
   },
   {
-    title: "Keep a standing order",
-    text: "If it works, we repeat it and change it as the season changes.",
+    title: "Keep it if it works",
+    text: "If the pack and the window fit, we repeat it and change it as the season changes.",
   },
 ];
 
 export default function HomePage() {
   return (
     <>
-      <section className="mx-auto grid max-w-6xl gap-12 px-5 py-16 md:grid-cols-12 md:items-start md:gap-16 md:px-8 md:py-24">
+      <section className="mx-auto grid max-w-6xl gap-10 px-4 py-12 md:grid-cols-12 md:items-start md:gap-16 md:px-8 md:py-20">
         <div className="md:col-span-7">
-          <p className="eyebrow text-field">Wholesale · Davie, Florida</p>
-          <h1 className="display mt-4">
+          <h1 className="display">
             Caribbean and specialty produce, sold wholesale from the farm.
           </h1>
-          <p className="lede mt-6 text-muted">
-            Supreme Produce Group grows in Davie and sells to restaurants, distributors, and
-            grocers. Harvest sets what is available. We quote the pack after you inquire. Nothing
-            on this site is a price or a SKU.
+          <p className="lede mt-6 text-muted-foreground">
+            We sell to restaurants and kitchens, including small independents, and to distributors
+            and grocers in South Florida. Harvest sets what is available. A person quotes for your
+            volume.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <Link className="button-primary" href="/contact">
+            <Button render={<Link href="/contact" />} nativeButton={false}>
               Start an inquiry
-            </Link>
+            </Button>
             <Link className="button-quiet" href="/produce">
               See the crops
             </Link>
           </div>
         </div>
         <div className="md:col-span-5">
-          <CropRegister variant="compact" />
-          <p className="mt-4 text-sm text-muted">
-            {rotationCropCount()} crops in the current rotation. Ask what is packing this week.
-          </p>
+          <QuoteDesk />
         </div>
       </section>
 
-      <section className="border-t border-line" aria-labelledby="how-heading">
-        <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 md:grid-cols-12 md:px-8 md:py-24">
+      <section className="mx-auto max-w-6xl px-4 pb-16 md:px-8" aria-labelledby="rotation-heading">
+        <div className="grid gap-8 md:grid-cols-12">
+          <div className="md:col-span-4">
+            <h2 id="rotation-heading" className="sr-only">
+              Crops in the rotation
+            </h2>
+            <p className="text-muted-foreground">
+              {rotationCropCount()} crops in the current rotation. The list is not live inventory.
+              Ask what is packing this week.
+            </p>
+          </div>
+          <div className="md:col-span-8">
+            <CropRegister variant="compact" />
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="how-heading">
+        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 md:grid-cols-12 md:px-8 md:py-20">
           <div className="md:col-span-4">
             <h2 id="how-heading" className="text-[clamp(1.75rem,3vw,2.5rem)]">
               From inquiry to a standing order
@@ -70,11 +85,16 @@ export default function HomePage() {
           </div>
           <ol className="md:col-span-8">
             {steps.map((step, index) => (
-              <li key={step.title} className="grid grid-cols-[3rem_1fr] gap-4 border-t border-line py-6">
-                <span className="tabular text-sm text-muted">{String(index + 1).padStart(2, "0")}</span>
+              <li
+                key={step.title}
+                className="grid grid-cols-[3rem_1fr] gap-4 border-t border-border py-6"
+              >
+                <span className="tabular text-sm text-muted-foreground">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
                 <div>
                   <h3 className="text-2xl">{step.title}</h3>
-                  <p className="measure mt-2 text-muted">{step.text}</p>
+                  <p className="measure mt-2 text-muted-foreground">{step.text}</p>
                 </div>
               </li>
             ))}
@@ -83,18 +103,19 @@ export default function HomePage() {
       </section>
 
       <section className="bg-field text-on-field" aria-labelledby="area-heading">
-        <div className="mx-auto grid max-w-6xl gap-8 px-5 py-16 md:grid-cols-12 md:px-8 md:py-20">
+        <div className="mx-auto grid max-w-6xl gap-8 px-4 py-16 md:grid-cols-12 md:px-8 md:py-20">
           <div className="md:col-span-7">
             <h2 id="area-heading" className="text-[clamp(1.75rem,3vw,2.5rem)]">
-              South Florida, by arrangement
+              Independents are welcome
             </h2>
-            <p className="measure mt-4 text-on-field">
-              Delivery is set for Miami-Dade, Broward, and Palm Beach. If you are outside those
-              counties, say so in the inquiry and we will tell you whether we can reach you.
-              Pickup at the Davie address is arranged after an inquiry. It is not a retail shop.
+            <p className="measure mt-4">
+              Order size and delivery windows are a conversation. Delivery is discussed for
+              Miami-Dade, Broward, and Palm Beach. Tell us the window you need and we will say
+              whether we can meet it. Pickup at the Davie address is by arrangement, not a retail
+              shop.
             </p>
           </div>
-          <ul className="md:col-span-5 md:pt-2">
+          <ul className="md:col-span-5">
             {counties.map((county) => (
               <li key={county} className="border-t border-on-field/30 py-3 text-lg">
                 {county}
@@ -102,9 +123,9 @@ export default function HomePage() {
             ))}
           </ul>
           <div className="md:col-span-12">
-            <Link className="button-primary button-on-field" href="/contact">
+            <Button render={<Link href="/contact" />} nativeButton={false} variant="inverse">
               Start an inquiry
-            </Link>
+            </Button>
           </div>
         </div>
       </section>
