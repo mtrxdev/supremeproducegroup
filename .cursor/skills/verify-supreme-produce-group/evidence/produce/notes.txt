@@ -1,0 +1,1 @@
+/produce still shows the rotation with no prices. The four Priority-1 crop names are links to their detail pages. Other rotation names stay plain text. Ask what is packing still goes to /contact.
