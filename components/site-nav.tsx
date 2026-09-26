@@ -57,11 +57,7 @@ export function SiteNav() {
               <Link
                 href={item.href}
                 aria-current={current ? "page" : undefined}
-                className={`inline-flex min-h-9 items-center border px-[0.68rem] py-[0.42rem] text-[0.8rem] font-semibold no-underline ${
-                  current
-                    ? "border-ink bg-ink text-chalk"
-                    : "border-bound bg-chalk text-ink hover:border-ink"
-                } ${open ? "w-full justify-start" : ""}`}
+                className={`nav-chip ${open ? "w-full justify-start" : ""}`}
               >
                 {item.label}
               </Link>

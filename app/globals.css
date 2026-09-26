@@ -287,6 +287,29 @@ h1 {
   align-items: center;
 }
 
+.nav-chip {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  border: 1px solid var(--bound);
+  background: var(--chalk);
+  color: var(--ink);
+  padding: 0.42rem 0.68rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.nav-chip:hover {
+  border-color: var(--ink);
+}
+
+.nav-chip[aria-current="page"] {
+  background: var(--ink);
+  color: var(--chalk);
+  border-color: var(--ink);
+}
+
 .clipboard {
   background: var(--chalk);
   border: 2px solid var(--ink);
