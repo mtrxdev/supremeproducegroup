@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 
 const afterYouSend = [
   "We read crops, volume, and delivery window.",
-  "We reply with pack notes and what is packing.",
+  "We reply by phone or email with pack notes and what is packing. The form does not email until delivery is connected.",
   "Standing orders stay plain language. No portal lock-in.",
   "Counties: Broward, Miami-Dade, Palm Beach. Pickup by arrangement.",
 ] as const;

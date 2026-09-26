@@ -11,6 +11,8 @@ empty submit
 valid submit
 - heading: Inquiry not emailed
 - heading Inquiry accepted: absent
+- body: validated and logged; email delivery is not configured
+- body accepted: absent
 - API delivery: not_configured
 - honeypot name: hpConfirm
 - companyWebsite input: absent
@@ -20,4 +22,5 @@ honeypot POST
 - heading Inquiry accepted: absent
 
 lede
-- same desk: absent
+- Name the crop, a rough volume, and the delivery window. We quote from the harvest.
+- honesty: This form does not email anyone until delivery is connected.

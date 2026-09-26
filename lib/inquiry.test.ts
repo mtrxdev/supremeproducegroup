@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { inquiryResultHeading, validateInquiry } from "./inquiry";
-import { categories, rotationCropCount } from "./site";
+import { categories, inquiryNotConfiguredMessage, rotationCropCount } from "./site";
 
 const valid = {
   name: "Amina Cole",
@@ -63,6 +63,15 @@ describe("inquiryResultHeading", () => {
     assert.equal(inquiryResultHeading("ignored").toLowerCase().includes("accepted"), false);
     assert.match(inquiryResultHeading("not_configured"), /not emailed/i);
     assert.match(inquiryResultHeading("ignored"), /not emailed/i);
+  });
+});
+
+describe("inquiryNotConfiguredMessage", () => {
+  it("does not say an unsent inquiry was accepted by the desk", () => {
+    assert.equal(inquiryNotConfiguredMessage.toLowerCase().includes("accepted"), false);
+    assert.match(inquiryNotConfiguredMessage, /validated and logged/i);
+    assert.match(inquiryNotConfiguredMessage, /not configured/i);
+    assert.match(inquiryNotConfiguredMessage, /sit only in a log/i);
   });
 });
 

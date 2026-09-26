@@ -45,8 +45,9 @@ export default function AboutPage() {
           <section className="border-t border-bound py-[1.2rem]">
             <h2 className="text-base">How buyers work with us</h2>
             <p className="max-w-[38rem] text-[0.97rem] text-dock">
-              Send an inquiry with crops, rough volume, and a delivery window. We reply with pack
-              notes and what is packing. Standing orders stay in plain language.
+              Send an inquiry with crops, rough volume, and a delivery window. We reply by phone
+              or email with pack notes and what is packing. The form does not email until delivery
+              is connected. Standing orders stay in plain language.
             </p>
           </section>
           <div className="btn-row mt-6">

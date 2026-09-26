@@ -2,12 +2,12 @@ Verified on isolated next dev at http://127.0.0.1:3017 (doctor ok).
 Did not drive https://supremeproducegroup.com.
 
 Buyer path:
-- Home heading still “Caribbean and specialty produce, sold wholesale from the farm.”
+- Home heading still “Grow. Pack. Deliver. Then answer the inquiry.”
 - See the crops → /produce heading “What is in the rotation”
 - Callaloo, Scotch bonnet pepper, Cassava (yuca), and Calabaza are links
 - Lalo, Pak choi, Okra, Avocado and the other rotation names stay plain text
 - /produce/callaloo heading Callaloo; Caribbean amaranth; Davie packing address; typical Year-round; three counties; no cart
-- Start an inquiry → /contact heading “Talk to a person”
+- Start an inquiry → /contact heading “Start an inquiry”
 - All crops in the rotation returns to /produce
 - /produce/scotch-bonnet-peppers heading Scotch bonnet pepper; Warm season; no largest / #1
 - /produce/cassava-yuca heading Cassava (yuca); no yucca

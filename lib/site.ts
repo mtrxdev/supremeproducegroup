@@ -99,4 +99,4 @@ export function rotationCropCount(): number {
   return new Set(categories.flatMap((category) => category.crops)).size;
 }
 
-export const inquiryNotConfiguredMessage = `We accepted this inquiry on the server, but email delivery is not configured yet. Please also email ${salesEmail} or call ${phoneDisplay} so it does not sit only in a log.`;
+export const inquiryNotConfiguredMessage = `This inquiry was validated and logged on the server. Email delivery is not configured yet. Please also email ${salesEmail} or call ${phoneDisplay} so it does not sit only in a log.`;
