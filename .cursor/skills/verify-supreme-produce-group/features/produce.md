@@ -13,8 +13,8 @@ Produce shows the public crop rotation. It is not live inventory and it does not
 
 - Open `/produce`.
 - Choose `Produce` in the primary nav.
-- Choose `See the crops` on Home.
-- Choose a rotation row on Home such as `Leafy and Caribbean greens`.
+- Choose `See the rotation` on Home.
+- Choose a Priority-1 crop bin on Home such as `Callaloo`.
 
 ## Driving it with the browser
 

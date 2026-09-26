@@ -5,6 +5,13 @@ import { usePathname } from "next/navigation";
 import { useEffect, useId, useState } from "react";
 import { nav } from "@/lib/site";
 
+function isCurrent(pathname: string, href: string): boolean {
+  if (href === "/") {
+    return pathname === "/";
+  }
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
+
 export function SiteNav() {
   const pathname = usePathname();
   const [openPath, setOpenPath] = useState<string | null>(null);
@@ -27,10 +34,10 @@ export function SiteNav() {
   }, [open]);
 
   return (
-    <nav aria-label="Primary">
+    <nav aria-label="Primary" className="contents">
       <button
         type="button"
-        className="inline-flex min-h-11 items-center px-3 text-sm font-semibold md:hidden"
+        className="font-display inline-flex min-h-11 items-center border-[1.5px] border-ink bg-chalk px-3 text-[0.78rem] font-bold tracking-[0.06em] uppercase md:hidden"
         aria-expanded={open}
         aria-controls={menuId}
         onClick={() => {
@@ -41,16 +48,20 @@ export function SiteNav() {
       </button>
       <ul
         id={menuId}
-        className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-full flex-col bg-paper px-3 py-2 shadow-[0px_0px_0px_1px_rgba(0,0,0,0.06),0px_1px_1px_-0.5px_rgba(0,0,0,0.06),0px_3px_3px_-1.5px_rgba(0,0,0,0.06),0px_6px_6px_-3px_rgba(0,0,0,0.06),0px_12px_12px_-6px_rgba(0,0,0,0.06),0px_24px_24px_-12px_rgba(0,0,0,0.06)] md:static md:flex md:flex-row md:items-center md:bg-transparent md:p-0 md:shadow-none`}
+        className={`${open ? "flex" : "hidden"} mt-2 w-full flex-col gap-[0.3rem] md:mt-0 md:flex md:w-auto md:flex-row md:flex-wrap md:justify-end`}
       >
         {nav.map((item) => {
-          const current = pathname === item.href || pathname.startsWith(`${item.href}/`);
+          const current = isCurrent(pathname, item.href);
           return (
             <li key={item.href}>
               <Link
                 href={item.href}
                 aria-current={current ? "page" : undefined}
-                className="nav-link inline-flex min-h-11 items-center px-3 text-sm font-medium"
+                className={`inline-flex min-h-9 items-center border px-[0.68rem] py-[0.42rem] text-[0.8rem] font-semibold no-underline ${
+                  current
+                    ? "border-ink bg-ink text-chalk"
+                    : "border-bound bg-chalk text-ink hover:border-ink"
+                } ${open ? "w-full justify-start" : ""}`}
               >
                 {item.label}
               </Link>

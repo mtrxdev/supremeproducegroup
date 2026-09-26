@@ -42,7 +42,7 @@ Read-only. Run this first when anything looks off:
 Doctor needs `SPG_VERIFY_BASE_URL`. If `SPG_VERIFY_STATE` is set, it also checks that the recorded PID is alive. Pass means:
 
 - `GET $SPG_VERIFY_BASE_URL/contact` is HTTP 200
-- The HTML contains `Talk to a person` and `Wholesale inquiry`
+- The HTML contains `Start an inquiry` and `This form does not email anyone until delivery is connected`
 - The recorded Next PID is alive when a state directory was provided
 
 Fail means stop. Do not drive a foreign or dead instance.
@@ -54,12 +54,12 @@ There is no Playwright suite. Drive the running site with a real browser (Chrome
 Stable handles from this repo:
 
 - Header brand link `Supreme Produce Group` goes to `/`
-- Primary nav `aria-label="Primary"` with links `Produce`, `About`, `Contact`
+- Primary nav `aria-label="Primary"` with links `Home`, `Produce`, `About`, `Contact`
 - Mobile only: button `Menu` / `Close`
 - Skip link `Skip to content` targets `#content`
-- Home heading `Caribbean and specialty produce, sold wholesale from the farm.`
-- Home buttons `Start an inquiry` (`/contact`) and `See the crops` (`/produce`)
-- Home aside heading `A person quotes for your volume`
+- Home heading `Grow. Pack. Deliver. Then answer the inquiry.`
+- Home buttons `Start an inquiry` (`/contact`) and `See the rotation` (`/produce`)
+- Home stamp `Wholesale only` and Grow / Pack / Deliver dock rows
 - Produce heading `What is in the rotation`
 - Produce crop sections `#leafy`, `#brassicas`, `#roots`, `#peppers`, `#squash`, `#fruit`
 - Produce links `Callaloo`, `Scotch bonnet pepper`, `Cassava (yuca)`, and `Calabaza` go to `/produce/callaloo`, `/produce/scotch-bonnet-peppers`, `/produce/cassava-yuca`, and `/produce/calabaza`
@@ -67,11 +67,11 @@ Stable handles from this repo:
 - Crop page sections `What we grow`, `Where it is grown`, `Typical season`, `Pack and grade`, `Delivery`, `Who can inquire`
 - Crop page action `Start an inquiry` goes to `/contact`
 - Crop page link `All crops in the rotation` goes to `/produce`
-- About heading `You talk to the farm`
-- Contact heading `Talk to a person`
+- About heading `Grow. Pack. Deliver.` and Seeking panel `LaBelle expansion`
+- Contact heading `Start an inquiry`
 - Inquiry fields by accessible name: `Name`, `Business`, `Email`, `Phone`, `Buyer type`, `Crops`, `Approximate volume`, `Delivery area`, `Message`
 - Buyer type options: `Restaurant or kitchen`, `Distributor`, `Grocer or retailer`, `Other wholesale buyer`
-- Submit button `Send inquiry`
+- Submit button `Start an inquiry`
 - After a valid post, heading `Inquiry not emailed`
 - Hidden honeypot input `name="hpConfirm"` (label still says `Company website`)
 

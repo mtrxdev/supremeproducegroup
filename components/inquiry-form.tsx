@@ -15,12 +15,10 @@ import {
   salesEmail,
 } from "@/lib/site";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { Button } from "@/components/ui/button";
 import {
   Field,
   FieldDescription,
   FieldError,
-  FieldGroup,
   FieldLabel,
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
@@ -69,6 +67,13 @@ export function InquiryForm() {
 
   function update(field: keyof FormValues, value: string) {
     setValues((current) => ({ ...current, [field]: value }));
+  }
+
+  function resetForm() {
+    setValues(emptyValues);
+    setErrors({});
+    setDone(null);
+    setStatusMessage("");
   }
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
@@ -122,19 +127,25 @@ export function InquiryForm() {
 
   if (done) {
     return (
-      <div>
-        <h2 ref={confirmationRef} tabIndex={-1} className="text-[1.75rem] outline-none">
+      <div className="state-panel" role="status" aria-live="polite">
+        <h2 ref={confirmationRef} tabIndex={-1} className="mb-2 text-[1.1rem] outline-none">
           {done.heading}
         </h2>
-        <p className="measure mt-4">{done.message}</p>
-        <p className="mt-4 flex flex-col gap-1">
-          <a className="inline-flex min-h-11 items-center" href={`mailto:${salesEmail}`}>
-            {salesEmail}
-          </a>
-          <a className="inline-flex min-h-11 items-center" href={phoneHref}>
+        <p className="mb-[0.65rem] max-w-[36rem] text-[0.95rem] text-dock">{done.message}</p>
+        <p className="mb-4 max-w-[36rem] text-[0.95rem] text-dock">
+          Call{" "}
+          <a className="font-bold text-ink" href={phoneHref}>
             {phoneDisplay}
-          </a>
+          </a>{" "}
+          or email{" "}
+          <a className="font-bold text-ink" href={`mailto:${salesEmail}`}>
+            {salesEmail}
+          </a>{" "}
+          with the same crops and volume.
         </p>
+        <button className="btn-sec" type="button" onClick={resetForm}>
+          Back to form
+        </button>
       </div>
     );
   }
@@ -144,153 +155,147 @@ export function InquiryForm() {
   });
 
   return (
-    <form className="flex flex-col gap-5" onSubmit={onSubmit} noValidate aria-busy={pending}>
-      <p className="text-sm text-muted-foreground">Required fields are marked.</p>
+    <form className="form-panel relative" onSubmit={onSubmit} noValidate aria-busy={pending}>
       <div role="status" aria-live="polite" className="sr-only">
         {statusMessage}
       </div>
       {errorEntries.length > 0 ? (
-        <Alert variant="destructive">
-          <AlertTitle>Fix the highlighted fields.</AlertTitle>
-          <AlertDescription>
-            <ul className="mt-2 list-disc pl-5">
-              {errorEntries.map(([field, message]) => (
-                <li key={field}>
-                  <a href={`#${field}`}>{message}</a>
-                </li>
-              ))}
-            </ul>
-          </AlertDescription>
-        </Alert>
+        <div className="full">
+          <Alert variant="destructive">
+            <AlertTitle>Fix the highlighted fields.</AlertTitle>
+            <AlertDescription>
+              <ul className="mt-2 list-disc pl-5">
+                {errorEntries.map(([field, message]) => (
+                  <li key={field}>
+                    <a href={`#${field}`}>{message}</a>
+                  </li>
+                ))}
+              </ul>
+            </AlertDescription>
+          </Alert>
+        </div>
       ) : null}
 
-      <FieldGroup>
-        <div className="grid gap-5 md:grid-cols-2">
-          <TextField
-            id="name"
-            label="Name"
-            required
-            error={errors.name}
-            autoComplete="name"
-            value={values.name}
-            onChange={(value) => {
-              update("name", value);
-            }}
-          />
-          <TextField
-            id="business"
-            label="Business"
-            required
-            error={errors.business}
-            autoComplete="organization"
-            value={values.business}
-            onChange={(value) => {
-              update("business", value);
-            }}
-          />
-          <TextField
-            id="email"
-            label="Email"
-            required
-            type="email"
-            error={errors.email}
-            autoComplete="email"
-            inputMode="email"
-            value={values.email}
-            onChange={(value) => {
-              update("email", value);
-            }}
-          />
-          <TextField
-            id="phone"
-            label="Phone"
-            type="tel"
-            error={errors.phone}
-            hint="Optional."
-            autoComplete="tel"
-            inputMode="tel"
-            value={values.phone}
-            onChange={(value) => {
-              update("phone", value);
-            }}
-          />
-        </div>
+      <TextField
+        id="name"
+        label="Name"
+        required
+        error={errors.name}
+        autoComplete="name"
+        value={values.name}
+        onChange={(value) => {
+          update("name", value);
+        }}
+      />
+      <TextField
+        id="business"
+        label="Business"
+        required
+        error={errors.business}
+        autoComplete="organization"
+        value={values.business}
+        onChange={(value) => {
+          update("business", value);
+        }}
+      />
+      <TextField
+        id="email"
+        label="Email"
+        required
+        type="email"
+        error={errors.email}
+        autoComplete="email"
+        inputMode="email"
+        value={values.email}
+        onChange={(value) => {
+          update("email", value);
+        }}
+      />
+      <TextField
+        id="phone"
+        label="Phone"
+        type="tel"
+        error={errors.phone}
+        autoComplete="tel"
+        inputMode="tel"
+        value={values.phone}
+        onChange={(value) => {
+          update("phone", value);
+        }}
+      />
 
-        <Field data-invalid={errors.buyerType ? true : undefined}>
-          <FieldLabel id="buyerType-label">
-            Buyer type
-            <span aria-hidden="true"> *</span>
-          </FieldLabel>
-          <ToggleGroup
-            id="buyerType"
-            aria-labelledby="buyerType-label"
-            aria-required
-            aria-invalid={errors.buyerType ? true : undefined}
-            aria-describedby={errors.buyerType ? "buyerType-error" : undefined}
-            spacing={2}
-            value={values.buyerType ? [values.buyerType] : []}
-            onValueChange={(next) => {
-              update("buyerType", next[0] ?? "");
-            }}
-            className="flex w-full flex-wrap"
-          >
-            {buyerTypes.map((type) => (
-              <ToggleGroupItem key={type.value} value={type.value}>
-                {type.label}
-              </ToggleGroupItem>
-            ))}
-          </ToggleGroup>
-          {errors.buyerType ? <FieldError id="buyerType-error">{errors.buyerType}</FieldError> : null}
-        </Field>
-
-        <TextField
-          id="crops"
-          label="Crops"
-          required
-          multiline
-          error={errors.crops}
-          hint="Name what you cook with, or ask what is packing. This form does not quote a price."
-          value={values.crops}
-          onChange={(value) => {
-            update("crops", value);
+      <Field className="full" data-invalid={errors.buyerType ? true : undefined}>
+        <FieldLabel id="buyerType-label">
+          Buyer type
+          <span aria-hidden="true"> *</span>
+        </FieldLabel>
+        <ToggleGroup
+          id="buyerType"
+          aria-labelledby="buyerType-label"
+          aria-required
+          aria-invalid={errors.buyerType ? true : undefined}
+          aria-describedby={errors.buyerType ? "buyerType-error" : undefined}
+          spacing={2}
+          value={values.buyerType ? [values.buyerType] : []}
+          onValueChange={(next) => {
+            update("buyerType", next[0] ?? "");
           }}
-        />
+          className="flex w-full flex-wrap"
+        >
+          {buyerTypes.map((type) => (
+            <ToggleGroupItem key={type.value} value={type.value}>
+              {type.label}
+            </ToggleGroupItem>
+          ))}
+        </ToggleGroup>
+        {errors.buyerType ? <FieldError id="buyerType-error">{errors.buyerType}</FieldError> : null}
+      </Field>
 
-        <div className="grid gap-5 md:grid-cols-2">
-          <TextField
-            id="volume"
-            label="Approximate volume"
-            error={errors.volume}
-            hint="Optional. Cases or crates a week, if you know it."
-            value={values.volume}
-            onChange={(value) => {
-              update("volume", value);
-            }}
-          />
-          <TextField
-            id="area"
-            label="Delivery area"
-            error={errors.area}
-            hint="Optional. County or city, and the delivery window you need."
-            value={values.area}
-            onChange={(value) => {
-              update("area", value);
-            }}
-          />
-        </div>
-
-        <TextField
-          id="message"
-          label="Message"
-          multiline
-          error={errors.message}
-          hint="Optional. Menu notes, a standing order, or anything we should know before we quote."
-          value={values.message}
-          onChange={(value) => {
-            update("message", value);
-          }}
-        />
-      </FieldGroup>
+      <TextField
+        id="crops"
+        className="full"
+        label="Crops"
+        required
+        multiline
+        error={errors.crops}
+        hint="Name what you cook with, or ask what is packing. This form does not quote a price."
+        value={values.crops}
+        onChange={(value) => {
+          update("crops", value);
+        }}
+      />
+      <TextField
+        id="volume"
+        label="Approximate volume"
+        error={errors.volume}
+        hint="Optional. Cases or crates a week, if you know it."
+        value={values.volume}
+        onChange={(value) => {
+          update("volume", value);
+        }}
+      />
+      <TextField
+        id="area"
+        label="Delivery area"
+        error={errors.area}
+        hint="Optional. County or city, and the delivery window you need."
+        value={values.area}
+        onChange={(value) => {
+          update("area", value);
+        }}
+      />
+      <TextField
+        id="message"
+        className="full"
+        label="Message"
+        multiline
+        error={errors.message}
+        hint="Optional. Menu notes, a standing order, or anything we should know before we quote."
+        value={values.message}
+        onChange={(value) => {
+          update("message", value);
+        }}
+      />
 
       <div className="absolute left-[-9999px] h-px w-px overflow-hidden" aria-hidden="true">
         <label htmlFor={honeypotId}>Company website</label>
@@ -306,14 +311,12 @@ export function InquiryForm() {
         />
       </div>
 
-      <p className="measure text-sm text-muted-foreground">
-        Email delivery is not connected yet. For an answer now, call{" "}
-        <a href={phoneHref}>{phoneDisplay}</a> or email <a href={`mailto:${salesEmail}`}>{salesEmail}</a>.
-      </p>
-
-      <Button type="submit" className="w-full sm:w-auto" disabled={pending}>
-        {pending ? "Sending inquiry" : "Send inquiry"}
-      </Button>
+      <div className="full btn-row">
+        <button className="btn" type="submit" disabled={pending}>
+          {pending ? "Sending inquiry" : "Start an inquiry"}
+        </button>
+        <span className="fine">Or call / email the desk listed on this page.</span>
+      </div>
     </form>
   );
 }
@@ -330,6 +333,7 @@ function TextField({
   onChange,
   autoComplete,
   inputMode,
+  className,
 }: {
   id: string;
   label: string;
@@ -342,6 +346,7 @@ function TextField({
   onChange: (value: string) => void;
   autoComplete?: string;
   inputMode?: "email" | "tel";
+  className?: string;
 }) {
   const hintId = hint ? `${id}-hint` : undefined;
   const errorId = error ? `${id}-error` : undefined;
@@ -360,7 +365,7 @@ function TextField({
   };
 
   return (
-    <Field data-invalid={error ? true : undefined}>
+    <Field className={className} data-invalid={error ? true : undefined}>
       <FieldLabel htmlFor={id}>
         {label}
         {required ? <span aria-hidden="true"> *</span> : null}

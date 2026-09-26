@@ -23,6 +23,7 @@ export const mapsHref = `https://www.google.com/maps/search/?api=1&query=${encod
 export const counties = ["Miami-Dade", "Broward", "Palm Beach"] as const;
 
 export const nav = [
+  { href: "/", label: "Home" },
   { href: "/produce", label: "Produce" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },

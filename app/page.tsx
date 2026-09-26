@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CropRegister } from "@/components/crop-register";
-import { QuoteDesk } from "@/components/quote-desk";
-import { Button } from "@/components/ui/button";
+import { PhotoWell } from "@/components/photo-well";
+import { Stamp } from "@/components/stamp";
+import { cropPagePath } from "@/lib/crops";
 import { pageMetadata } from "@/lib/metadata";
-import { counties, rotationCropCount } from "@/lib/site";
+import { address } from "@/lib/site";
 
 export const metadata: Metadata = {
   ...pageMetadata(
@@ -17,118 +17,130 @@ export const metadata: Metadata = {
   },
 };
 
-const steps = [
-  {
-    title: "Tell us the window",
-    text: "Name the crops, a rough volume, and when you need them. A standing order or a one-time pack both start here.",
-  },
-  {
-    title: "We quote the pack",
-    text: "A person replies with what the harvest can cover, a sensible pack, and whether we can meet that window.",
-  },
-  {
-    title: "Keep it if it works",
-    text: "If the pack and the window fit, we repeat it and change it as the season changes.",
-  },
-];
+const afterYouSend = [
+  "We read crops, volume, and delivery window.",
+  "We reply with pack notes and what is packing.",
+  "Standing orders stay plain language. No portal lock-in.",
+  "Counties: Broward, Miami-Dade, Palm Beach. Pickup by arrangement.",
+] as const;
+
+const packingBins = [
+  { href: cropPagePath("callaloo"), name: "Callaloo", note: "Leaf · year-round" },
+  { href: cropPagePath("scotch-bonnet-peppers"), name: "Bonnet", note: "Pepper · warm season" },
+  { href: cropPagePath("cassava-yuca"), name: "Cassava", note: "Root · yuca" },
+  { href: cropPagePath("calabaza"), name: "Calabaza", note: "West Indian pumpkin" },
+] as const;
 
 export default function HomePage() {
   return (
     <>
-      <section className="mx-auto grid max-w-6xl gap-10 px-4 py-12 md:grid-cols-12 md:items-start md:gap-16 md:px-8 md:py-20">
-        <div className="md:col-span-7">
-          <h1 className="display">
-            Caribbean and specialty produce, sold wholesale from the farm.
-          </h1>
-          <p className="lede mt-6 text-muted-foreground">
-            We sell to restaurants and kitchens, including small independents, and to distributors
-            and grocers in South Florida. Harvest sets what is available. A person quotes for your
-            volume.
+      <div className="wrap">
+        <section className="grid gap-7 py-10 md:grid-cols-[1.2fr_0.8fr] md:items-stretch md:gap-8 md:py-12">
+          <div>
+            <Stamp settle>Wholesale only</Stamp>
+            <h1>Grow. Pack. Deliver. Then answer the inquiry.</h1>
+            <p className="lede">
+              For chefs and buyers who need South Florida crops by name: callaloo, cassava, scotch
+              bonnet. Pack is set per kitchen. No public prices. No cart.
+            </p>
+            <div className="btn-row">
+              <Link className="btn" href="/contact">
+                Start an inquiry
+              </Link>
+              <Link className="btn-sec" href="/produce">
+                See the rotation
+              </Link>
+            </div>
+          </div>
+          <PhotoWell
+            className="min-h-[220px] md:h-full md:min-h-full md:aspect-auto"
+            label="Photo slot for packing line"
+            caption="Photo: packing line. Replace with real"
+          />
+        </section>
+      </div>
+
+      <section className="band-chalk" aria-labelledby="what-we-do">
+        <div className="wrap band">
+          <h2 id="what-we-do">What we do</h2>
+          <p className="steel mb-5 max-w-[36rem]">
+            One farm desk. Crops leave Davie packed for the kitchens that asked for them.
           </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <Button render={<Link href="/contact" />} nativeButton={false}>
-              Start an inquiry
-            </Button>
-            <Link className="button-quiet" href="/produce">
-              See the crops
-            </Link>
+          <div className="do-list">
+            <div className="do-row">
+              <h3>Grow</h3>
+              <p>
+                Caribbean and specialty crops for wholesale buyers: callaloo, scotch bonnet, cassava
+                (yuca), calabaza, and the rest of the rotation.
+              </p>
+            </div>
+            <div className="do-row">
+              <h3>Pack</h3>
+              <p>
+                Davie HQ packing. Pack and grade are set when we quote. Pickup by arrangement at{" "}
+                {address.street}. Not a retail store.
+              </p>
+            </div>
+            <div className="do-row">
+              <h3>Deliver</h3>
+              <p>Miami-Dade, Broward, and Palm Beach today. Statewide is planned, not current.</p>
+            </div>
           </div>
-        </div>
-        <div className="md:col-span-5">
-          <QuoteDesk />
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 pb-16 md:px-8" aria-labelledby="rotation-heading">
-        <div className="grid gap-8 md:grid-cols-12">
-          <div className="md:col-span-4">
-            <h2 id="rotation-heading" className="sr-only">
-              Crops in the rotation
-            </h2>
-            <p className="text-muted-foreground">
-              {rotationCropCount()} crops in the current rotation. The list is not live inventory.
-              Ask what is packing this week.
+      <section className="band-dock" aria-labelledby="rotation-teaser">
+        <div className="wrap">
+          <div className="grid gap-5 md:grid-cols-[1fr_1.1fr] md:items-end md:gap-8">
+            <div>
+              <h2 id="rotation-teaser" className="text-chalk">
+                What is packing
+              </h2>
+              <p className="steel mb-4 max-w-[28rem]">
+                Priority crops from the rotation. Seasons are typical, not a weekly guarantee. Ask
+                if you do not see it on the list.
+              </p>
+              <Link className="btn-sec btn-ghost" href="/produce">
+                See the rotation
+              </Link>
+            </div>
+            <div className="grid grid-cols-2 gap-[0.55rem] md:grid-cols-4" aria-label="Sample crop bins">
+              {packingBins.map((bin) => (
+                <Link key={bin.href} href={bin.href} className="bin no-underline">
+                  <h3>{bin.name}</h3>
+                  <p>{bin.note}</p>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div className="wrap">
+        <section className="band">
+          <aside className="clipboard max-w-[36rem]">
+            <p className="clip-title">After you send</p>
+            {afterYouSend.map((step, index) => (
+              <div className="step" key={step}>
+                <span className="num">{String(index + 1).padStart(2, "0")}</span>
+                <span>{step}</span>
+              </div>
+            ))}
+          </aside>
+        </section>
+
+        <section className="band-tight grid items-center gap-4 border-t border-bound pt-7 pb-10 md:grid-cols-[1fr_auto] md:gap-6">
+          <div>
+            <h2 className="mb-[0.35rem]">Ready to ask</h2>
+            <p className="steel max-w-[32rem]">
+              Name the crop, a rough volume, and the window. We quote from the harvest.
             </p>
           </div>
-          <div className="md:col-span-8">
-            <CropRegister variant="compact" />
-          </div>
-        </div>
-      </section>
-
-      <section aria-labelledby="how-heading">
-        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 md:grid-cols-12 md:px-8 md:py-20">
-          <div className="md:col-span-4">
-            <h2 id="how-heading" className="text-[clamp(1.75rem,3vw,2.5rem)]">
-              From inquiry to a standing order
-            </h2>
-          </div>
-          <ol className="md:col-span-8">
-            {steps.map((step, index) => (
-              <li
-                key={step.title}
-                className="grid grid-cols-[3rem_1fr] gap-4 border-t border-border py-6"
-              >
-                <span className="tabular text-sm text-muted-foreground">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <div>
-                  <h3 className="text-2xl">{step.title}</h3>
-                  <p className="measure mt-2 text-muted-foreground">{step.text}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      <section className="bg-field text-on-field" aria-labelledby="area-heading">
-        <div className="mx-auto grid max-w-6xl gap-8 px-4 py-16 md:grid-cols-12 md:px-8 md:py-20">
-          <div className="md:col-span-7">
-            <h2 id="area-heading" className="text-[clamp(1.75rem,3vw,2.5rem)]">
-              Independents are welcome
-            </h2>
-            <p className="measure mt-4">
-              Order size and delivery windows are a conversation. Delivery is discussed for
-              Miami-Dade, Broward, and Palm Beach. Tell us the window you need and we will say
-              whether we can meet it. Pickup at the Davie address is by arrangement, not a retail
-              shop.
-            </p>
-          </div>
-          <ul className="md:col-span-5">
-            {counties.map((county) => (
-              <li key={county} className="border-t border-on-field/30 py-3 text-lg">
-                {county}
-              </li>
-            ))}
-          </ul>
-          <div className="md:col-span-12">
-            <Button render={<Link href="/contact" />} nativeButton={false} variant="inverse">
-              Start an inquiry
-            </Button>
-          </div>
-        </div>
-      </section>
+          <Link className="btn" href="/contact">
+            Start an inquiry
+          </Link>
+        </section>
+      </div>
     </>
   );
 }

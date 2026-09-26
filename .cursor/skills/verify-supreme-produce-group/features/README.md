@@ -43,7 +43,7 @@ Keep implementation details out of the map. Name only user paths, stable handles
 
 ## Features
 
-- [Home](./home.md) covers the packing-desk hero, quote desk, rotation list, and county list.
+- [Home](./home.md) covers the packing-desk hero, Grow/Pack/Deliver dock rows, and Priority-1 bins.
 - [Produce](./produce.md) covers the public crop rotation with no prices.
 - [Crop pages](./crop-pages.md) covers the four Priority-1 wholesale crop detail routes.
 - [About](./about.md) covers the farm copy and the packing address.

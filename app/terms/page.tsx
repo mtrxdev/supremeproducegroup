@@ -11,12 +11,12 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <article className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-24">
+    <article className="wrap pb-10">
       <PageHeader
         title="Terms"
         lede="This is a stub for the first production cut, not a finished contract. Replace it with counsel’s language before relying on it."
       />
-      <div className="measure mt-10 grid gap-5">
+      <div className="measure grid gap-5 text-dock">
         <p>
           An inquiry is a request for a conversation. It is not an order, and nothing on this site
           is an offer to sell at a stated price. We do not publish prices or SKUs.

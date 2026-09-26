@@ -1,22 +1,22 @@
 import type { ReactNode } from "react";
 import type { Metadata, Viewport } from "next";
-import { Barlow_Condensed, Source_Sans_3 } from "next/font/google";
+import { Archivo, IBM_Plex_Sans } from "next/font/google";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { address, salesEmail, siteName, siteUrl } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import "./globals.css";
 
-const sourceSans = Source_Sans_3({
+const ibmPlex = IBM_Plex_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
   variable: "--font-sans",
 });
 
-const barlow = Barlow_Condensed({
+const archivo = Archivo({
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: ["500", "600", "700", "800"],
   display: "swap",
   variable: "--font-display",
 });
@@ -26,7 +26,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: "cover",
   colorScheme: "light",
-  themeColor: "#f3f5f2",
+  themeColor: "#ddd0b8",
 };
 
 export const metadata: Metadata = {
@@ -67,13 +67,20 @@ const organization = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={cn("h-full antialiased", sourceSans.variable, barlow.variable)}>
+    <html lang="en" className={cn("h-full antialiased", ibmPlex.variable, archivo.variable)}>
       <body className="flex min-h-full flex-col font-sans">
-        <SiteHeader />
+        <a className="skip-link" href="#content">
+          Skip to content
+        </a>
+        <div className="wrap">
+          <SiteHeader />
+        </div>
         <main id="content" className="flex-1">
           {children}
         </main>
-        <SiteFooter />
+        <div className="wrap">
+          <SiteFooter />
+        </div>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organization) }}

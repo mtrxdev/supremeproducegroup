@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { HonestyBanner } from "@/components/honesty-banner";
 import { InquiryForm } from "@/components/inquiry-form";
 import { PageHeader } from "@/components/page-header";
 import { pageMetadata } from "@/lib/metadata";
-import { addressLine, mapsHref, phoneDisplay, phoneHref, salesEmail } from "@/lib/site";
+import { address, phoneDisplay, phoneHref, salesEmail } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata(
   "Contact",
@@ -12,46 +13,43 @@ export const metadata: Metadata = pageMetadata(
 
 export default function ContactPage() {
   return (
-    <article className="mx-auto max-w-6xl px-4 py-12 md:px-8 md:py-20">
+    <article className="wrap pb-6">
       <PageHeader
-        title="Talk to a person"
-        lede="Call or email the farm if you need an answer now. The form checks the inquiry and stores it on the server. It does not email anyone until delivery is connected. Name the crops, the volume, and the delivery window. We quote for that."
+        title="Start an inquiry"
+        lede="Name the crop, a rough volume, and the delivery window. We quote from the harvest."
       />
 
-      <ul className="mt-8 flex flex-col gap-1 sm:flex-row sm:gap-8">
-        <li>
-          <a className="inline-flex min-h-11 items-center text-lg font-semibold" href={phoneHref}>
-            {phoneDisplay}
-          </a>
-        </li>
-        <li>
-          <a
-            className="inline-flex min-h-11 items-center text-lg font-semibold break-all"
-            href={`mailto:${salesEmail}`}
-          >
-            {salesEmail}
-          </a>
-        </li>
-      </ul>
+      <HonestyBanner>
+        This form does not email anyone until delivery is connected. Use phone or email below if you
+        need a reply today.
+      </HonestyBanner>
 
-      <div className="mt-10 grid gap-12 md:grid-cols-12">
-        <div className="desk md:col-span-7">
-          <h2 className="text-[1.75rem]">Wholesale inquiry</h2>
-          <div className="mt-6">
-            <InquiryForm />
-          </div>
-        </div>
-        <aside className="md:col-span-5">
-          <h2 className="text-2xl">Packing address</h2>
-          <p className="mt-3">
-            <a href={mapsHref} rel="noopener noreferrer">
-              {addressLine}
+      <div className="grid gap-7 pb-6 md:grid-cols-[1.25fr_0.75fr] md:items-start md:gap-8">
+        <InquiryForm />
+        <aside className="clipboard" aria-label="Desk">
+          <p className="clip-title">Desk</p>
+          <p className="mb-3 text-[0.92rem] text-dock">
+            Wholesale inquiries only. Pack and grade are set when we quote.
+          </p>
+          <p className="text-[0.85rem] text-steel">
+            {address.street}
+            <br />
+            {address.locality}, {address.region} {address.postalCode}
+            <br />
+            <br />
+            <a className="font-semibold text-ink no-underline hover:underline" href={phoneHref}>
+              {phoneDisplay}
+            </a>
+            <br />
+            <a
+              className="font-semibold break-all text-ink no-underline hover:underline"
+              href={`mailto:${salesEmail}`}
+            >
+              {salesEmail}
             </a>
           </p>
-          <p className="measure mt-3 text-muted-foreground">
-            Pickup by arrangement. Not a retail store. Delivery is discussed for Miami-Dade,
-            Broward, and Palm Beach. Tell us the window you need and we will say whether we can
-            meet it.
+          <p className="mt-[0.85rem] text-[0.85rem] text-steel">
+            Pickup by arrangement. Not a retail store.
           </p>
         </aside>
       </div>

@@ -23,13 +23,13 @@ if [[ "$code" != "200" ]]; then
   exit 1
 fi
 
-if ! grep -q "Talk to a person" "$body"; then
-  echo "Contact HTML is missing the page heading Talk to a person" >&2
+if ! grep -q "Start an inquiry" "$body"; then
+  echo "Contact HTML is missing the page heading Start an inquiry" >&2
   exit 1
 fi
 
-if ! grep -q "Wholesale inquiry" "$body"; then
-  echo "Contact HTML is missing the form heading Wholesale inquiry" >&2
+if ! grep -q "This form does not email anyone until delivery is connected" "$body"; then
+  echo "Contact HTML is missing the honesty banner about email delivery" >&2
   exit 1
 fi
 

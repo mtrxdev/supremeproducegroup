@@ -11,12 +11,12 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <article className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-24">
+    <article className="wrap pb-10">
       <PageHeader
         title="Privacy"
         lede="This is a stub for the first production cut, not a finished legal policy. Replace it with counsel’s language before relying on it."
       />
-      <div className="measure mt-10 grid gap-5">
+      <div className="measure grid gap-5 text-dock">
         <p>
           The site is a wholesale brochure. It has no accounts, no cart, and no payments. The only
           information you send is what you type into the inquiry form: name, business, email,

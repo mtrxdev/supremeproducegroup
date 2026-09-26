@@ -4,10 +4,10 @@ Contact gives a buyer the farm phone, the sales email, the packing address, and 
 
 ## Sub-features
 
-- `contact-lede` says the form stores an inquiry and does not email anyone yet.
+- `contact-lede` says the form does not email anyone until delivery is connected.
 - `contact-direct` shows phone and email.
-- `contact-address` shows the packing address and the three-county delivery conversation.
-- `contact-form-frame` shows the `Wholesale inquiry` heading and the form.
+- `contact-address` shows the packing address.
+- `contact-form-frame` shows the inquiry form.
 
 ## How to get to it (user POV)
 
@@ -22,15 +22,15 @@ Preconditions:
 
 - Doctor is green at `$SPG_VERIFY_BASE_URL`.
 
-- **Nav entry.** Choose `Contact`. The location is `/contact` and the heading is `Talk to a person`.
-- **Lede.** The lede says the form checks the inquiry and stores it on the server. It does not say the form reaches the same desk as a call or email.
+- **Nav entry.** Choose `Contact`. The location is `/contact` and the heading is `Start an inquiry`.
+- **Honesty banner.** The banner says the form does not email anyone until delivery is connected.
 - **Direct lines.** The page shows `(754) 214-6176` and `sales@supremeproducegroup.com` as links.
-- **Form frame.** The heading `Wholesale inquiry` is followed by the form and the button `Send inquiry`.
-- **Address.** The aside heading `Packing address` shows `4089 SW 121st Terr, Davie, FL 33330`.
-- **Proof.** Capture the lede and the form heading. Write `evidence/contact/desk.png` and quote the lede in `evidence/contact/lede.txt`.
+- **Form frame.** The form is followed by the button `Start an inquiry`. There is no mock-state toggle.
+- **Address.** The desk clipboard shows `4089 SW 121st Terr`.
+- **Proof.** Capture the honesty banner and the form. Write `evidence/contact/desk.png` and quote the banner in `evidence/contact/lede.txt`.
 
 ## Gotchas
 
 - Submitting the form is the Inquiry feature, not a Contact pass.
-- Phone and email in the header-adjacent list are the live farm path. Do not treat a form log line as a delivered message.
+- Phone and email on the desk clipboard are the live farm path. Do not treat a form log line as a delivered message.
 - Doctor already GETs `/contact`. That is a liveness check, not this feature's proof.

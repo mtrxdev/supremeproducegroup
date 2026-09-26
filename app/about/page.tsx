@@ -1,50 +1,93 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PhotoWell } from "@/components/photo-well";
 import { PageHeader } from "@/components/page-header";
-import { Button } from "@/components/ui/button";
+import { Stamp } from "@/components/stamp";
 import { pageMetadata } from "@/lib/metadata";
-import { addressLine, mapsHref } from "@/lib/site";
+import { address, addressLine, phoneDisplay, phoneHref } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata(
   "About",
-  "Supreme Produce Group is a family farm in Davie, Florida, selling Caribbean and specialty produce wholesale and direct.",
+  "Supreme Produce Group is a wholesale farm desk in Davie, Florida. We grow, pack, and deliver Caribbean and specialty produce by inquiry.",
   "/about",
 );
 
 export default function AboutPage() {
   return (
-    <article className="mx-auto max-w-6xl px-4 py-12 md:px-8 md:py-20">
+    <article className="wrap">
       <PageHeader
-        title="You talk to the farm"
-        lede="Supreme Produce Group grows Caribbean and specialty crops in Davie and sells them wholesale. Small kitchens and large buyers use the same path: call, email, or send an inquiry."
+        title="Grow. Pack. Deliver."
+        lede="Supreme Produce Group is a wholesale farm desk in Davie. We grow Caribbean and specialty crops, pack them at HQ, and deliver across three South Florida counties."
       />
-      <div className="mt-12 grid gap-12 md:grid-cols-12">
-        <div className="measure flex flex-col gap-5 md:col-span-7">
-          <p>
-            The public crop list is the rotation we talk about. It is not a promise of what is in
-            the shed today, and it does not include prices, case weights, or SKUs.
-          </p>
-          <p>
-            There is no cart, no account, and no checkout. An inquiry starts a quote for your
-            volume and the delivery window you need. We learn the menu and say what the harvest can
-            cover.
-          </p>
-          <p>
-            <Button render={<Link href="/contact" />} nativeButton={false}>
+      <div className="grid gap-7 pb-10 md:grid-cols-[1.15fr_0.85fr] md:items-start md:gap-8">
+        <div>
+          <section className="py-[1.2rem] first:pt-0">
+            <h2 className="text-base">What we do</h2>
+            <p className="max-w-[38rem] text-[0.97rem] text-dock">
+              We grow, pack, and deliver our own produce for restaurants, kitchens, distributors,
+              and grocers. Buyers inquire by crop name. There is no cart and no public price list.
+            </p>
+          </section>
+          <section className="border-t border-bound py-[1.2rem]">
+            <h2 className="text-base">Davie HQ</h2>
+            <p className="max-w-[38rem] text-[0.97rem] text-dock">
+              Packing is at {addressLine}. Pickup is by arrangement after an inquiry. This address
+              is not a retail store and not open walk-in hours for the public.
+            </p>
+          </section>
+          <section className="border-t border-bound py-[1.2rem]">
+            <h2 className="text-base">Delivery today</h2>
+            <p className="max-w-[38rem] text-[0.97rem] text-dock">
+              Miami-Dade, Broward, and Palm Beach. We plan to serve more of Florida later. That is
+              planned service, not current service.
+            </p>
+          </section>
+          <section className="border-t border-bound py-[1.2rem]">
+            <h2 className="text-base">How buyers work with us</h2>
+            <p className="max-w-[38rem] text-[0.97rem] text-dock">
+              Send an inquiry with crops, rough volume, and a delivery window. We reply with pack
+              notes and what is packing. Standing orders stay in plain language.
+            </p>
+          </section>
+          <div className="btn-row mt-6">
+            <Link className="btn" href="/contact">
               Start an inquiry
-            </Button>
-          </p>
+            </Link>
+            <Link className="btn-sec" href="/produce">
+              See the rotation
+            </Link>
+          </div>
         </div>
-        <aside className="desk md:col-span-5">
-          <h2 className="text-2xl">Packing address</h2>
-          <p className="mt-3">
-            <a href={mapsHref} rel="noopener noreferrer">
-              {addressLine}
-            </a>
-          </p>
-          <p className="mt-3 text-muted-foreground">
-            Pickup is by arrangement after an inquiry. This address is not a retail store.
-          </p>
+
+        <aside>
+          <div className="seek-panel">
+            <Stamp>Seeking</Stamp>
+            <h2 className="text-[1.05rem]">LaBelle expansion</h2>
+            <p className="mb-[0.65rem] text-[0.92rem] text-dock">
+              <strong>Future acreage.</strong> We are seeking an FSA loan to expand acreage near
+              LaBelle. That land is not an operating farm for Supreme Produce Group today.
+            </p>
+            <p className="mb-0 text-[0.92rem] text-dock">
+              Do not treat LaBelle as a current packing site, pickup point, or delivery hub. Davie
+              is the HQ that packs and ships now.
+            </p>
+            <div className="mt-4 border-t border-dashed border-bound pt-4 text-[0.88rem] text-steel">
+              Current desk:
+              <br />
+              {address.street}
+              <br />
+              {address.locality}, {address.region} {address.postalCode}
+              <br />
+              <a href={phoneHref} className="font-semibold text-ink">
+                {phoneDisplay}
+              </a>
+            </div>
+          </div>
+          <PhotoWell
+            className="mt-4"
+            label="Photo slot for Davie packing"
+            caption="Photo: Davie packing desk. Replace with real"
+          />
         </aside>
       </div>
     </article>
