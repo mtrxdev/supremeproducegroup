@@ -2,6 +2,7 @@ feature: inquiry
 entry: /contact Wholesale inquiry
 instance: http://127.0.0.1:3017
 doctor: ok
+recapture: post-honesty residuals (validated/logged body, Mira lede)
 
 empty submit
 - alert: Fix the highlighted fields.
